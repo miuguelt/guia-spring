@@ -1,0 +1,31 @@
+# Archivos excluidos del contexto de construcción de Docker
+# ==========================================================
+
+.git
+.gitignore
+.dockerignore
+README.md
+AGENTS.md
+CORTEX_MAP.md
+.antigravityrules
+.devbrain
+
+# Entornos Python y scripts locales de desarrollo
+venv/
+venv_wsl/
+__pycache__/
+logs/
+tests/
+*.docx
+*.ps1
+generar_guia.py
+dev_server.py
+run_dev_server.bat
+start_server.vbs
+
+# Exclusiones de build Java / Maven local
+recursos/codigo-ejemplo/target/
+recursos/codigo-ejemplo/.mvn/wrapper/maven-wrapper.jar
+
+# Variables de entorno locales
+.env

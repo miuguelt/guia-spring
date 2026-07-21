@@ -1,0 +1,31 @@
+# Archivos a ignorar en Git para el proyecto Guia Spring Boot
+# =========================================================
+
+# Entornos virtuales y Python
+venv/
+venv_wsl/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs y bases de datos locales
+logs/
+*.log
+
+# Variables de entorno y credenciales (Seguridad SSoT)
+.env
+.env.local
+
+# Archivos de build Java / Maven (SSOT código ejemplo)
+recursos/codigo-ejemplo/target/
+recursos/codigo-ejemplo/.mvn/wrapper/maven-wrapper.jar
+
+# Configuración de editores e IDEs
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Archivos temporales
+tmp/
+*.tmp

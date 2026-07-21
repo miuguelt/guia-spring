@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spring Boot 3 desde cero | Guía SENA ADSO</title>
+  <meta name="description" content="Guía interactiva para crear una API REST con Spring Boot 3, JPA, PostgreSQL y CRUD completo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+</head>
+<body>
+  <a class="skip-link" href="#tutorial-pasos">Saltar al contenido</a>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación de la guía">
+      <div class="sidebar-header">
+        <button class="btn-close-sidebar" id="btnCloseSidebar" type="button" data-action="toggle-sidebar" aria-label="Cerrar menú">×</button>
+        <a class="sidebar-logo" href="#" data-page="welcome">
+          <span class="logo-icon" aria-hidden="true">🍃</span>
+          <span class="logo-text">Spring Boot 3</span>
+        </a>
+        <p class="sidebar-subtitle">SENA ADSO · Fase 2 · Java 21</p>
+      </div>
+
+      <div class="progress-overview" aria-live="polite">
+        <div class="user-stats">
+          <div class="stat-badge"><span id="user-level">Nivel 1</span><small id="user-level-name">Novato</small></div>
+          <div class="xp-badge" id="user-xp">0 XP</div>
+        </div>
+        <div class="progress-label"><span>Progreso del nivel</span></div>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="xp-progress-fill"></div></div>
+        <div class="progress-label"><span>Progreso de la guía</span><span id="progress-pct">0%</span></div>
+        <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-bar"></div></div>
+      </div>
+
+      <nav class="module-nav">
+        <p class="module-section-label">Inicio</p>
+        <a class="nav-item active" id="nav-welcome" href="#" data-page="welcome"><span class="nav-icon">🏠</span> Mapa de la guía</a>
+        <div class="nav-divider"></div>
+        <p class="module-section-label">Construcción paso a paso</p>
+        <label class="sidebar-search" for="moduleSearch"><span class="sr-only">Buscar módulo</span><input type="search" id="moduleSearch" placeholder="🔍 Buscar tema..." /></label>
+        <a class="nav-item" id="nav-m1" href="#" data-page="m1"><span class="nav-icon">🧭</span> M1 — Mapa mental</a>
+        <a class="nav-item" id="nav-m2" href="#" data-page="m2"><span class="nav-icon">🌐</span> M2 — REST y HTTP</a>
+        <a class="nav-item" id="nav-m3" href="#" data-page="m3"><span class="nav-icon">🏗️</span> M3 — Arquitectura y ciclo</a>
+        <a class="nav-item" id="nav-m4" href="#" data-page="m4"><span class="nav-icon">💉</span> M4 — IoC y DI</a>
+        <a class="nav-item" id="nav-m5" href="#" data-page="m5"><span class="nav-icon">🗄️</span> M5 — JPA y PostgreSQL</a>
+        <a class="nav-item" id="nav-m6" href="#" data-page="m6"><span class="nav-icon">📦</span> M6 — DTO y validación</a>
+        <a class="nav-item" id="nav-m7" href="#" data-page="m7"><span class="nav-icon">⚙️</span> M7 — Repository y Service</a>
+        <a class="nav-item" id="nav-m8" href="#" data-page="m8"><span class="nav-icon">🛠️</span> M8 — CRUD completo</a>
+        <div class="nav-divider"></div>
+        <p class="module-section-label">Calidad y evolución</p>
+        <a class="nav-item" id="nav-m9" href="#" data-page="m9"><span class="nav-icon">🛡️</span> M9 — Errores HTTP</a>
+        <a class="nav-item" id="nav-m10" href="#" data-page="m10"><span class="nav-icon">🔗</span> M10 — Relaciones y seguridad</a>
+        <a class="nav-item" id="nav-m11" href="#" data-page="m11"><span class="nav-icon">🧪</span> M11 — Pruebas y ciclo de vida</a>
+        <a class="nav-item" id="nav-m12" href="#" data-page="m12"><span class="nav-icon">⚛️</span> M12 — Pase a React</a>
+        <div class="nav-divider"></div>
+        <p class="module-section-label">Escalabilidad</p>
+        <a class="nav-item" id="nav-m13" href="#" data-page="m13"><span class="nav-icon">📄</span> M13 — Paginación</a>
+        <a class="nav-item" id="nav-m14" href="#" data-page="m14"><span class="nav-icon">🔎</span> M14 — Problema N+1</a>
+        <a class="nav-item" id="nav-m15" href="#" data-page="m15"><span class="nav-icon">🔬</span> M15 — Consultas avanzadas</a>
+        <a class="nav-item" id="nav-m16" href="#" data-page="m16"><span class="nav-icon">🔌</span> M16 — Pool y resiliencia</a>
+        <div class="nav-divider"></div>
+        <p class="module-section-label">Trabajo con IA</p>
+        <a class="nav-item" id="nav-ia-development" href="#" data-page="ia-development"><span class="nav-icon">🧠</span> IA responsable</a>
+      </nav>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true" data-action="toggle-sidebar"></div>
+
+    <main class="main-content" id="main-content">
+      <header class="top-header">
+        <button class="sidebar-toggle" id="sidebarToggle" type="button" data-action="toggle-sidebar" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <div class="header-breadcrumb"><span>Spring Boot 3</span><span aria-hidden="true">›</span><span class="current" id="breadcrumb-current">Mapa de la guía</span></div>
+        <div class="header-actions">
+          <button class="btn btn-ghost btn-header" type="button" data-action="mark-complete">✓ <span class="btn-label">Marcar módulo</span></button>
+          <button class="btn btn-primary btn-header" id="next-btn" type="button" data-action="next">Siguiente <span aria-hidden="true">→</span></button>
+        </div>
+      </header>
+
+      <div class="module-page active" id="page-welcome">
+        <section class="welcome-hero" aria-labelledby="welcome-title">
+          <div class="welcome-content">
+            <p class="welcome-badge">🍃 Guía interactiva · API REST real · Aprendizaje por capas</p>
+            <h1 id="welcome-title">De una idea a un CRUD<br />con Spring Boot 3</h1>
+            <p>Vas a construir una API de fincas y cultivos entendiendo qué hace cada herramienta, por qué existe cada capa y cómo viaja una petición desde el navegador hasta PostgreSQL.</p>
+            <div class="welcome-cta">
+              <button class="btn btn-primary btn-large" type="button" data-page="m1">🚀 Empezar por el mapa mental</button>
+              <a class="btn btn-ghost btn-large" href="#descargar">📦 Preparar el proyecto</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="welcome-card" aria-labelledby="mental-model-title">
+          <div class="section-heading"><span class="title-icon">🧠</span><div><h2 id="mental-model-title">La idea que debes conservar</h2><p>Una API es un recorrido: cada capa recibe una responsabilidad concreta.</p></div></div>
+          <div class="mental-model" role="img" aria-label="Cliente HTTP pasa por Controller, Service, Repository y Entity hasta PostgreSQL, y la respuesta regresa por el mismo camino">
+            <div class="mental-node mental-client"><span>1</span><strong>Cliente</strong><small>HTTP / JSON</small></div>
+            <div class="mental-arrow" aria-hidden="true">→</div>
+            <div class="mental-node mental-controller"><span>2</span><strong>Controller</strong><small>Ruta y contrato</small></div>
+            <div class="mental-arrow" aria-hidden="true">→</div>
+            <div class="mental-node mental-service"><span>3</span><strong>Service</strong><small>Reglas del negocio</small></div>
+            <div class="mental-arrow" aria-hidden="true">→</div>
+            <div class="mental-node mental-repository"><span>4</span><strong>Repository</strong><small>Consulta JPA</small></div>
+            <div class="mental-arrow" aria-hidden="true">→</div>
+            <div class="mental-node mental-database"><span>5</span><strong>PostgreSQL</strong><small>Datos persistentes</small></div>
+          </div>
+          <p class="diagram-caption">La respuesta vuelve por las mismas capas: base de datos → Repository → Service → Controller → cliente.</p>
+        </section>
+
+        <section class="welcome-card" id="descargar" aria-labelledby="download-title">
+          <div class="section-heading"><span class="title-icon">📥</span><div><h2 id="download-title">Preparar el proyecto de aprendizaje</h2><p>El código de <code>recursos/codigo-ejemplo/</code> es la base funcional que ampliarás.</p></div></div>
+          <div class="setup-grid">
+            <article class="setup-step setup-step--requirements">
+              <span class="step-number">1</span>
+              <h3>Requisitos</h3>
+              <ul class="setup-requirements">
+                <li><strong>JDK</strong><span>21 o superior</span></li>
+                <li><strong>Base de datos</strong><span>PostgreSQL 16+ en el puerto 5434</span></li>
+                <li><strong>Herramientas</strong><span>Git y PowerShell 7+</span></li>
+              </ul>
+              <p class="setup-note">La guía web funciona sin backend.</p>
+            </article>
+            <article class="setup-step setup-step--download">
+              <span class="step-number">2</span>
+              <h3>Descargar y abrir</h3>
+              <p>Descarga el ZIP, descomprímelo y abre la carpeta en Antigravity o VS Code. El proyecto ya incluye Maven Wrapper.</p>
+              <a class="btn btn-primary" href="downloads/fincas-api-spring-boot.zip" download>📦 Descargar código base</a>
+            </article>
+            <article class="setup-step setup-step--run">
+              <span class="step-number">3</span>
+              <h3>Configurar y ejecutar</h3>
+              <p>Crea <code>.env</code> desde <code>.env.example</code> y ejecuta la API con DevTools.</p>
+              <div data-code-module="m-setup-run"></div>
+            </article>
+          </div>
+          <div class="setup-verification" aria-label="Verificación rápida">
+            <strong>Verificación rápida</strong>
+            <div class="setup-verification-links">
+              <a class="setup-verification-link" href="http://localhost:31026/api/hello"><span>API</span><code>localhost:31026/api/hello</code></a>
+              <a class="setup-verification-link" href="http://localhost:31026/swagger-ui.html"><span>Swagger</span><code>localhost:31026/swagger-ui.html</code></a>
+            </div>
+          </div>
+          <div class="setup-curls"><h3>Comandos para comprobar la teoría</h3><p>Ejecuta CRUD, validación 400, recurso 404, regla 422 y relación N:M en este orden.</p><div data-code-module="m-setup-curls"></div></div>
+        </section>
+
+        <section class="welcome-card" id="ide-workflow" aria-labelledby="ide-title">
+          <div class="section-heading"><span class="title-icon">💻</span><div><h2 id="ide-title">IDE Workflow: construir con herramientas reales</h2><p>Completa esta sección antes de programar. Debes terminar con la aplicación ejecutándose, un breakpoint activo y hot-reload comprobado.</p></div></div>
+          <div class="tabs-container" data-tabs>
+            <div class="tabs-header" role="tablist">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="panel-antigravity">🚀 Antigravity (primario)</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="panel-vscode">🌐 VS Code (secundario)</button>
+            </div>
+            <div class="tab-panels">
+              <div class="tab-panel active" id="panel-antigravity" role="tabpanel"><div id="ide-antigravity-inject">Cargando pasos...</div></div>
+              <div class="tab-panel" id="panel-vscode" role="tabpanel"><div id="ide-vscode-inject">Cargando pasos...</div></div>
+            </div>
+          </div>
+        </section>
+
+      <section class="welcome-card" id="faq" aria-labelledby="faq-title">
+        <div class="section-heading"><span class="title-icon">❓</span><div><h2 id="faq-title">FAQ de aprendizaje</h2><p>Cuando algo falle, usa el mensaje para decidir dónde investigar.</p></div></div>
+        <details class="faq-item"><summary>HOT-RELOAD no funciona</summary><p>La causa más común es que el auto-build del IDE esté apagado. DevTools no detecta un archivo <code>.java</code> suelto: el IDE debe compilarlo a <code>.class</code>. En VS Code usa <code>Ctrl+Shift+P → Java: Build Automatically → ON</code>; luego revisa “Restarting due to changed file...” y “LiveReload server is running on port 35729”.</p></details>
+        <details class="faq-item"><summary>La API responde 401 al probar CRUD</summary><p>En desarrollo el proyecto usa <code>app.security.enabled=false</code>. Si activaste producción, necesitas enviar un JWT válido; revisa M10 antes de cambiar la cadena de seguridad.</p></details>
+        <details class="faq-item"><summary>¿Por qué hay advertencias amarillas de "Null type safety" / "Missing non-null annotation"?</summary><p><strong>No es un error de compilación.</strong> Se debe a la rigurosa configuración de seguridad de nulos (Null-Safety) de Spring Boot 3 chocando con el compilador interno de VS Code / Eclipse (JDT). El framework declara que no acepta nulos por defecto en sus APIs, y tu editor te advierte porque tus variables no están explícitamente anotadas con <code>@NonNull</code>. Puedes ignorarlas de forma segura, o desactivarlas creando el archivo <code>.vscode/settings.json</code> en tu proyecto base con el valor: <code>{ "java.compile.nullAnalysis.mode": "disabled" }</code>.</p></details>
+        <details class="faq-item"><summary>¿Empiezo por Controller o por Entity?</summary><p>Diseña primero el recurso y su contrato JSON; después crea Entity, DTOs, Repository, Service y Controller. M8 muestra el orden completo.</p></details>
+      </section>
+
+      </div>
+
+      <section class="welcome-card" id="tutorial-pasos" aria-labelledby="tutorial-title">
+          <div class="section-heading"><span class="title-icon">🗺️</span><div><h2 id="tutorial-title">Tutorial paso a paso</h2><p>Avanza solo cuando puedas explicar la decisión y verificarla en tu proyecto.</p></div></div>
+          <div id="module-pages-container" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+    <div class="modal-content"><button class="modal-close" type="button" data-action="close-victory" aria-label="Cerrar">×</button><h2 id="victory-title">🎓 Ruta completada</h2><p>Terminaste el recorrido base. Ahora puedes crear un CRUD nuevo sin copiar a ciegas.</p><div class="victory-stats"><span class="v-stat"><strong>0/12</strong><small>módulos</small></span><span class="v-stat"><strong>0%</strong><small>avance</small></span></div><button class="btn btn-primary" type="button" data-page="m8">Repetir el laboratorio CRUD</button></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="js/modules-content.js"></script>
+  <script src="js/modules-content-2.js"></script>
+  <script src="js/modules-content-3.js"></script>
+  <script src="js/modules-content-4.js"></script>
+  <script src="js/modules-content-5.js"></script>
+  <script src="js/modules-content-6.js"></script>
+  <script src="js/modules-content-7.js"></script>
+  <script src="js/generated-crud-modules.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/simulators.js"></script>
+  <script src="js/simulators-extra.js"></script>
+  <script src="js/code-renderer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

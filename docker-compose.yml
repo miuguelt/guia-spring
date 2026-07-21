@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  guia-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: guia_spring_boot_web
+    restart: always
+    ports:
+      - "${PORT:-80}:80"
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - VIRTUAL_HOST=${VIRTUAL_HOST:-localhost}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
