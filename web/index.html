@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spring Boot 3 desde cero | Guía SENA ADSO</title>
-  <meta name="description" content="Guía interactiva para crear una API REST con Spring Boot 3, JPA, PostgreSQL y CRUD completo." />
+  <title>Spring Boot 3.5 | De una idea a una API profesional</title>
+  <meta name="description" content="Ruta práctica en español de Colombia para construir, probar y explicar una API con Java 21, Spring Boot 3.5 y PostgreSQL." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=2.3.0" />
+  <link rel="stylesheet" href="css/devbrain-learner-sdk.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
 </head>
 <body>
-  <a class="skip-link" href="#tutorial-pasos">Saltar al contenido</a>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="particles" id="particles" aria-hidden="true"></div>
 
   <div class="app-layout">
@@ -21,9 +22,9 @@
         <button class="btn-close-sidebar" id="btnCloseSidebar" type="button" data-action="toggle-sidebar" aria-label="Cerrar menú">×</button>
         <a class="sidebar-logo" href="#" data-page="welcome">
           <span class="logo-icon" aria-hidden="true">🍃</span>
-          <span class="logo-text">Spring Boot 3</span>
+          <span class="logo-text">Spring Boot 3.5</span>
         </a>
-        <p class="sidebar-subtitle">SENA ADSO · Fase 2 · Java 21</p>
+        <p class="sidebar-subtitle">ADSO · adaptación didáctica · Java 21</p>
       </div>
 
       <div class="progress-overview" aria-live="polite">
@@ -33,50 +34,26 @@
         </div>
         <div class="progress-label"><span>Progreso del nivel</span></div>
         <div class="progress-bar-container"><div class="progress-bar-fill" id="xp-progress-fill"></div></div>
-        <div class="progress-label"><span>Progreso de la guía</span><span id="progress-pct">0%</span></div>
+        <div class="progress-label"><span>Evidencias de la guía</span><span id="progress-pct">0%</span></div>
         <div class="progress-bar-container"><div class="progress-bar-fill" id="progress-bar"></div></div>
       </div>
 
-      <nav class="module-nav">
-        <p class="module-section-label">Inicio</p>
-        <a class="nav-item active" id="nav-welcome" href="#" data-page="welcome"><span class="nav-icon">🏠</span> Mapa de la guía</a>
-        <div class="nav-divider"></div>
-        <p class="module-section-label">Construcción paso a paso</p>
-        <label class="sidebar-search" for="moduleSearch"><span class="sr-only">Buscar módulo</span><input type="search" id="moduleSearch" placeholder="🔍 Buscar tema..." /></label>
-        <a class="nav-item" id="nav-m1" href="#" data-page="m1"><span class="nav-icon">🧭</span> M1 — Mapa mental</a>
-        <a class="nav-item" id="nav-m2" href="#" data-page="m2"><span class="nav-icon">🌐</span> M2 — REST y HTTP</a>
-        <a class="nav-item" id="nav-m3" href="#" data-page="m3"><span class="nav-icon">🏗️</span> M3 — Arquitectura y ciclo</a>
-        <a class="nav-item" id="nav-m4" href="#" data-page="m4"><span class="nav-icon">💉</span> M4 — IoC y DI</a>
-        <a class="nav-item" id="nav-m5" href="#" data-page="m5"><span class="nav-icon">🗄️</span> M5 — JPA y PostgreSQL</a>
-        <a class="nav-item" id="nav-m6" href="#" data-page="m6"><span class="nav-icon">📦</span> M6 — DTO y validación</a>
-        <a class="nav-item" id="nav-m7" href="#" data-page="m7"><span class="nav-icon">⚙️</span> M7 — Repository y Service</a>
-        <a class="nav-item" id="nav-m8" href="#" data-page="m8"><span class="nav-icon">🛠️</span> M8 — CRUD completo</a>
-        <div class="nav-divider"></div>
-        <p class="module-section-label">Calidad y evolución</p>
-        <a class="nav-item" id="nav-m9" href="#" data-page="m9"><span class="nav-icon">🛡️</span> M9 — Errores HTTP</a>
-        <a class="nav-item" id="nav-m10" href="#" data-page="m10"><span class="nav-icon">🔗</span> M10 — Relaciones y seguridad</a>
-        <a class="nav-item" id="nav-m11" href="#" data-page="m11"><span class="nav-icon">🧪</span> M11 — Pruebas y ciclo de vida</a>
-        <a class="nav-item" id="nav-m12" href="#" data-page="m12"><span class="nav-icon">⚛️</span> M12 — Pase a React</a>
-        <div class="nav-divider"></div>
-        <p class="module-section-label">Escalabilidad</p>
-        <a class="nav-item" id="nav-m13" href="#" data-page="m13"><span class="nav-icon">📄</span> M13 — Paginación</a>
-        <a class="nav-item" id="nav-m14" href="#" data-page="m14"><span class="nav-icon">🔎</span> M14 — Problema N+1</a>
-        <a class="nav-item" id="nav-m15" href="#" data-page="m15"><span class="nav-icon">🔬</span> M15 — Consultas avanzadas</a>
-        <a class="nav-item" id="nav-m16" href="#" data-page="m16"><span class="nav-icon">🔌</span> M16 — Pool y resiliencia</a>
-        <div class="nav-divider"></div>
-        <p class="module-section-label">Trabajo con IA</p>
-        <a class="nav-item" id="nav-ia-development" href="#" data-page="ia-development"><span class="nav-icon">🧠</span> IA responsable</a>
-      </nav>
+      <div class="route-legend">
+        <a class="nav-item" href="#" data-page="welcome"><span class="nav-icon">🏠</span> Mapa y producto final</a>
+        <p><strong>Base:</strong> M1–M11. Construir y probar antes de escalar.</p>
+        <p><strong>Extensiones:</strong> M12–M16 e IA. Se toman según el problema.</p>
+      </div>
+      <div id="sdk-module-nav" aria-label="Módulos de aprendizaje"></div>
     </aside>
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true" data-action="toggle-sidebar"></div>
 
-    <main class="main-content" id="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
       <header class="top-header">
         <button class="sidebar-toggle" id="sidebarToggle" type="button" data-action="toggle-sidebar" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">☰</button>
-        <div class="header-breadcrumb"><span>Spring Boot 3</span><span aria-hidden="true">›</span><span class="current" id="breadcrumb-current">Mapa de la guía</span></div>
+        <div class="header-breadcrumb"><span>Spring Boot 3.5</span><span aria-hidden="true">›</span><span class="current" id="breadcrumb-current">Mapa de la guía</span></div>
         <div class="header-actions">
-          <button class="btn btn-ghost btn-header" type="button" data-action="mark-complete">✓ <span class="btn-label">Marcar módulo</span></button>
+          <button class="btn btn-ghost btn-header" type="button" data-action="mark-complete" disabled>✓ <span class="btn-label">Completa una práctica</span></button>
           <button class="btn btn-primary btn-header" id="next-btn" type="button" data-action="next">Siguiente <span aria-hidden="true">→</span></button>
         </div>
       </header>
@@ -84,14 +61,88 @@
       <div class="module-page active" id="page-welcome">
         <section class="welcome-hero" aria-labelledby="welcome-title">
           <div class="welcome-content">
-            <p class="welcome-badge">🍃 Guía interactiva · API REST real · Aprendizaje por capas</p>
-            <h1 id="welcome-title">De una idea a un CRUD<br />con Spring Boot 3</h1>
-            <p>Vas a construir una API de fincas y cultivos entendiendo qué hace cada herramienta, por qué existe cada capa y cómo viaja una petición desde el navegador hasta PostgreSQL.</p>
+            <p class="welcome-badge">🍃 Ruta práctica · una evidencia por módulo · aplícalo a tu propio proyecto</p>
+            <h1 id="welcome-title">De una idea a una API profesional con Spring Boot 3.5</h1>
+            <p>Construirás una API de fincas y cultivos como ejemplo guiado. Lo que de verdad cuenta es la segunda API: la del tema que tú elijas, que puedas explicar, probar y mostrar cuando busques trabajo o práctica.</p>
             <div class="welcome-cta">
-              <button class="btn btn-primary btn-large" type="button" data-page="m1">🚀 Empezar por el mapa mental</button>
-              <a class="btn btn-ghost btn-large" href="#descargar">📦 Preparar el proyecto</a>
+              <button class="btn btn-primary btn-large" type="button" data-page="m1">Empezar con una práctica</button>
+              <a class="btn btn-ghost btn-large" href="#descargar" data-scroll-target="#descargar">Preparar el proyecto</a>
+              <a class="btn btn-ghost btn-large" href="#glosario" data-scroll-target="#glosario">Ver el diccionario</a>
             </div>
+            <p class="curricular-note">Adaptación didáctica para aprendices ADSO. La alineación oficial del resultado de aprendizaje debe ser confirmada por el instructor o centro de formación.</p>
           </div>
+        </section>
+
+        <section class="welcome-card" aria-labelledby="route-title">
+          <div class="section-heading"><span class="title-icon">🗺️</span><div><h2 id="route-title">Una ruta que reduce la carga y aumenta la autonomía</h2><p>La base es obligatoria; las extensiones se eligen cuando tu producto las necesita.</p></div></div>
+          <div class="route-grid">
+            <article><span>1 · Orientar</span><h3>M1–M4</h3><p>Entiende el camino que recorre una petición (HTTP, capas, inyección de dependencias) antes de copiar código.</p><strong>Evidencia: mapa del recorrido y contrato.</strong></article>
+            <article><span>2 · Construir</span><h3>M5–M8</h3><p>Entrega una funcionalidad completa de punta a punta: dato, regla, endpoint y respuesta.</p><strong>Evidencia: API que funciona.</strong></article>
+            <article><span>3 · Verificar</span><h3>M9–M11</h3><p>Prueba los errores, la seguridad y lo que se puede comprobar desde afuera.</p><strong>Evidencia: pruebas automáticas y bitácora.</strong></article>
+            <article><span>4 · Extender</span><h3>M12–M16 + IA</h3><p>Conecta el frontend y optimiza solo cuando tengas un problema medido, no por moda.</p><strong>Evidencia: decisión justificada.</strong></article>
+          </div>
+        </section>
+
+        <section class="welcome-card" aria-labelledby="product-title">
+          <div class="section-heading"><span class="title-icon">🎯</span><div><h2 id="product-title">Producto final: una API que puedas defender</h2><p>Estudia Fincas; luego repite el método con inventario, reservas, comercio, logística, salud o un problema de tu comunidad.</p></div></div>
+          <div class="product-grid">
+            <article><strong>API propia</strong><p>Documentación OpenAPI, PostgreSQL con migraciones, validación de datos, errores parejos, pruebas automáticas y seguridad que puedes activar o desactivar.</p></article>
+            <article><strong>Portafolio de evidencias</strong><p>Es la carpeta con la que demuestras lo que hiciste: README que otra persona puede seguir, decisiones técnicas, colección de peticiones, resultados de las pruebas y una demostración corta.</p></article>
+            <article><strong>Regla de finalización</strong><p>Un módulo cuenta cuando completas su práctica y escribes cómo verificaste el resultado. Leer o ganar XP no reemplaza la evidencia.</p></article>
+          </div>
+          <details class="artifact-map">
+            <summary>Ver los 8 entregables que forman el producto</summary>
+            <ol>
+              <li><code>SPRING-A01</code> Diagnóstico y entorno que otra persona pueda repetir.</li>
+              <li><code>SPRING-A02</code> Contrato HTTP del recurso: qué recibe y qué devuelve.</li>
+              <li><code>SPRING-A03</code> Slice vertical (una funcionalidad completa, de la petición a la base de datos) en tu propio tema.</li>
+              <li><code>SPRING-A04</code> Migración y modelo de datos en PostgreSQL.</li>
+              <li><code>SPRING-A05</code> Conjunto mínimo de pruebas automáticas.</li>
+              <li><code>SPRING-A06</code> Seguridad y operación.</li>
+              <li><code>SPRING-A07</code> API lista para mostrar en tu portafolio.</li>
+              <li><code>SPRING-A08</code> Plan de crecimiento profesional.</li>
+            </ol>
+          </details>
+        </section>
+
+        <section class="welcome-card" id="glosario" aria-labelledby="glossary-title">
+          <div class="section-heading"><span class="title-icon">📖</span><div><h2 id="glossary-title">Diccionario de la guía</h2><p>Aquí no se rebajan los términos técnicos: los vas a usar en el trabajo y en la entrevista. Lo que hacemos es traducirlos una vez, en palabras simples, para que la palabra nunca sea el obstáculo.</p></div></div>
+          <dl class="glossary-grid" id="glossary-list"></dl>
+        </section>
+
+        <section class="welcome-card portfolio-builder" aria-labelledby="portfolio-title">
+          <div class="section-heading"><span class="title-icon">🗂️</span><div><h2 id="portfolio-title">Convierte tu práctica en un portafolio de evidencias</h2><p>El portafolio de evidencias es el archivo con el que le demuestras a tu instructor —y mañana a una empresa— qué construiste, cómo lo probaste y cómo se comprueba. Tus respuestas se quedan guardadas en este computador; cuando quieras las descargas en un archivo y les agregas enlaces, resultados de pruebas y decisiones de tu propia API.</p></div></div>
+          <div class="portfolio-grid">
+            <div class="portfolio-form">
+              <label for="portfolio-project">Nombre de tu proyecto</label>
+              <input id="portfolio-project" class="form-control" type="text" maxlength="100" autocomplete="off" placeholder="Ej. API de inventario para cafetería" aria-describedby="portfolio-help portfolio-status">
+              <p id="portfolio-help" class="portfolio-help">No escribas datos personales, contraseñas ni información confidencial.</p>
+              <div class="portfolio-actions">
+                <button class="btn btn-primary" type="button" data-action="export-portfolio" disabled>Descargar mi portafolio</button>
+                <a class="btn btn-ghost" href="downloads/plantilla-portafolio-api-spring.md" download>Descargar plantilla completa</a>
+              </div>
+              <p id="portfolio-status" class="portfolio-status" aria-live="polite"></p>
+            </div>
+            <aside class="portfolio-privacy" aria-label="Qué contiene la descarga">
+              <strong>El archivo que descargas trae</strong>
+              <ul>
+                <li>tu avance, la lista de chequeo y lo que escribiste en cada práctica;</li>
+                <li>cómo saber que cada módulo quedó bien y cómo llevarlo a tu proyecto;</li>
+                <li>un recordatorio para adjuntar pruebas que otra persona pueda comprobar.</li>
+              </ul>
+              <p>Se descarga en formato Markdown (<code>.md</code>): texto plano que abre cualquier editor y que puedes pegar en Word o subir a GitHub. No se envía nada a internet y no equivale a una certificación.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="welcome-card" aria-labelledby="industry-title">
+          <div class="section-heading"><span class="title-icon">🇨🇴</span><div><h2 id="industry-title">Colombia 2026: base empleable y horizonte de crecimiento</h2><p>La ruta usa señales públicas del sector; no promete empleo ni convierte cada tecnología en requisito inicial.</p></div></div>
+          <div class="industry-grid">
+            <article><span class="industry-label">Primero domina</span><h3>Backend verificable</h3><ul><li>Java 21 LTS, Spring Boot y APIs REST.</li><li>SQL/PostgreSQL, Git, Maven y pruebas con JUnit/Mockito.</li><li>Seguridad, comunicación técnica y trabajo colaborativo.</li></ul></article>
+            <article><span class="industry-label">Después amplía</span><h3>Operación y nube</h3><ul><li>CI/CD, Docker y fundamentos de Kubernetes.</li><li>Nube, observabilidad y arquitectura orientada a eventos cuando aporten valor.</li><li>Frontend React/Angular para perfiles full stack.</li></ul></article>
+            <article><span class="industry-label">Horizonte 2026+</span><h3>Versiones con intención</h3><ul><li>Spring Boot 3.5.16 como último parche OSS de la línea 3.x y puente de aprendizaje.</li><li>Spring Boot 4.1 y Java 25 LTS como ruta actual de migración, no como salto ciego.</li><li>IA como asistente: todo cambio se revisa, prueba y documenta.</li></ul></article>
+          </div>
+          <p class="source-note">Señales consultadas: <a href="https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/425772:El-talento-digital-como-motor-de-crecimiento-Ministerio-TIC-y-FEDESOFT-presentan-estudio-nacional-de-brecha-2025-2030" target="_blank" rel="noreferrer">estudio MinTIC–FEDESOFT 2025–2030</a>, <a href="https://jobs.smartrecruiters.com/inetum2/744000092757465-desarrollador-java-junior" target="_blank" rel="noreferrer">vacante Java junior en Colombia</a>, <a href="https://jobs.gft.com/Colombia/job/Medellin-Desarrollador-Backend-050021/1385089033/" target="_blank" rel="noreferrer">señal backend 2026</a>, <a href="https://spring.io/support-policy/" target="_blank" rel="noreferrer">política de soporte de Spring</a> y <a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html" target="_blank" rel="noreferrer">ruta de soporte de Java</a>. Consulta: 15 de agosto de 2026.</p>
         </section>
 
         <section class="welcome-card" aria-labelledby="mental-model-title">
@@ -117,7 +168,7 @@
               <span class="step-number">1</span>
               <h3>Requisitos</h3>
               <ul class="setup-requirements">
-                <li><strong>JDK</strong><span>21 o superior</span></li>
+                <li><strong>JDK</strong><span>21 LTS; Java 25 LTS queda como horizonte de migración</span></li>
                 <li><strong>Base de datos</strong><span>PostgreSQL 16+ en el puerto 5434</span></li>
                 <li><strong>Herramientas</strong><span>Git y PowerShell 7+</span></li>
               </ul>
@@ -126,7 +177,7 @@
             <article class="setup-step setup-step--download">
               <span class="step-number">2</span>
               <h3>Descargar y abrir</h3>
-              <p>Descarga el ZIP, descomprímelo y abre la carpeta en Antigravity o VS Code. El proyecto ya incluye Maven Wrapper.</p>
+              <p>Descarga el ZIP, descomprímelo y abre la carpeta en VS Code o tu IDE Java. El proyecto ya incluye Maven Wrapper.</p>
               <a class="btn btn-primary" href="downloads/fincas-api-spring-boot.zip" download>📦 Descargar código base</a>
             </article>
             <article class="setup-step setup-step--run">
@@ -147,15 +198,15 @@
         </section>
 
         <section class="welcome-card" id="ide-workflow" aria-labelledby="ide-title">
-          <div class="section-heading"><span class="title-icon">💻</span><div><h2 id="ide-title">IDE Workflow: construir con herramientas reales</h2><p>Completa esta sección antes de programar. Debes terminar con la aplicación ejecutándose, un breakpoint activo y hot-reload comprobado.</p></div></div>
+          <div class="section-heading"><span class="title-icon">💻</span><div><h2 id="ide-title">Flujo de trabajo en el IDE</h2><p>Debes terminar con la aplicación ejecutándose, un punto de interrupción activo y la recarga comprobada. Elige una herramienta; no necesitas dominar ambas.</p></div></div>
           <div class="tabs-container" data-tabs>
             <div class="tabs-header" role="tablist">
-              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="panel-antigravity">🚀 Antigravity (primario)</button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="panel-vscode">🌐 VS Code (secundario)</button>
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="panel-vscode">VS Code</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="panel-antigravity">Antigravity con asistencia</button>
             </div>
             <div class="tab-panels">
-              <div class="tab-panel active" id="panel-antigravity" role="tabpanel"><div id="ide-antigravity-inject">Cargando pasos...</div></div>
-              <div class="tab-panel" id="panel-vscode" role="tabpanel"><div id="ide-vscode-inject">Cargando pasos...</div></div>
+              <div class="tab-panel active" id="panel-vscode" role="tabpanel"><div id="ide-vscode-inject">Cargando pasos...</div></div>
+              <div class="tab-panel" id="panel-antigravity" role="tabpanel"><div id="ide-antigravity-inject">Cargando pasos...</div></div>
             </div>
           </div>
         </section>
@@ -164,7 +215,7 @@
         <div class="section-heading"><span class="title-icon">❓</span><div><h2 id="faq-title">FAQ de aprendizaje</h2><p>Cuando algo falle, usa el mensaje para decidir dónde investigar.</p></div></div>
         <details class="faq-item"><summary>HOT-RELOAD no funciona</summary><p>La causa más común es que el auto-build del IDE esté apagado. DevTools no detecta un archivo <code>.java</code> suelto: el IDE debe compilarlo a <code>.class</code>. En VS Code usa <code>Ctrl+Shift+P → Java: Build Automatically → ON</code>; luego revisa “Restarting due to changed file...” y “LiveReload server is running on port 35729”.</p></details>
         <details class="faq-item"><summary>La API responde 401 al probar CRUD</summary><p>En desarrollo el proyecto usa <code>app.security.enabled=false</code>. Si activaste producción, necesitas enviar un JWT válido; revisa M10 antes de cambiar la cadena de seguridad.</p></details>
-        <details class="faq-item"><summary>¿Por qué hay advertencias amarillas de "Null type safety" / "Missing non-null annotation"?</summary><p><strong>No es un error de compilación.</strong> Se debe a la rigurosa configuración de seguridad de nulos (Null-Safety) de Spring Boot 3 chocando con el compilador interno de VS Code / Eclipse (JDT). El framework declara que no acepta nulos por defecto en sus APIs, y tu editor te advierte porque tus variables no están explícitamente anotadas con <code>@NonNull</code>. Puedes ignorarlas de forma segura, o desactivarlas creando el archivo <code>.vscode/settings.json</code> en tu proyecto base con el valor: <code>{ "java.compile.nullAnalysis.mode": "disabled" }</code>.</p></details>
+        <details class="faq-item"><summary>¿Qué hago con “Null type safety” o “Missing non-null annotation”?</summary><p>No las ignores en bloque ni desactives el análisis para ocultarlas. Identifica qué valor puede ser <code>null</code>, ajusta el contrato con <code>Optional</code>, una validación o la anotación apropiada y agrega una prueba para el caso vacío. Si la advertencia proviene de una dependencia, confirma su documentación y actualiza las herramientas del editor antes de suprimirla de forma puntual.</p></details>
         <details class="faq-item"><summary>¿Empiezo por Controller o por Entity?</summary><p>Diseña primero el recurso y su contrato JSON; después crea Entity, DTOs, Repository, Service y Controller. M8 muestra el orden completo.</p></details>
       </section>
 
@@ -178,7 +229,7 @@
   </div>
 
   <div class="modal" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
-    <div class="modal-content"><button class="modal-close" type="button" data-action="close-victory" aria-label="Cerrar">×</button><h2 id="victory-title">🎓 Ruta completada</h2><p>Terminaste el recorrido base. Ahora puedes crear un CRUD nuevo sin copiar a ciegas.</p><div class="victory-stats"><span class="v-stat"><strong>0/12</strong><small>módulos</small></span><span class="v-stat"><strong>0%</strong><small>avance</small></span></div><button class="btn btn-primary" type="button" data-page="m8">Repetir el laboratorio CRUD</button></div>
+    <div class="modal-content"><button class="modal-close" type="button" data-action="close-victory" aria-label="Cerrar">×</button><h2 id="victory-title">Ruta con evidencia completada</h2><p>Terminaste la ruta web. El siguiente paso es entregar y defender la API de tu propio dominio.</p><div class="victory-stats"><span class="v-stat"><strong>0/17</strong><small>evidencias</small></span><span class="v-stat"><strong>0%</strong><small>avance</small></span></div><button class="btn btn-primary" type="button" data-page="m8">Repetir el laboratorio CRUD</button></div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
@@ -192,7 +243,14 @@
   <script src="js/modules-content-6.js"></script>
   <script src="js/modules-content-7.js"></script>
   <script src="js/generated-crud-modules.js"></script>
-  <script src="js/gamification.js"></script>
+  <script src="js/learning-path.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/glossary-view.js"></script>
+  <script src="js/evidence-journal.js"></script>
+  <script src="js/evidence-workbench.js"></script>
+  <script src="js/portfolio-exporter.js"></script>
+  <script src="js/portfolio-download.js"></script>
+  <script src="js/devbrain-learner-sdk.js"></script>
   <script src="js/simulators.js"></script>
   <script src="js/simulators-extra.js"></script>
   <script src="js/code-renderer.js"></script>

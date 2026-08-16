@@ -29,3 +29,9 @@ recursos/codigo-ejemplo/.mvn/wrapper/maven-wrapper.jar
 # Archivos temporales
 tmp/
 *.tmp
+
+# --- DevBrain repo hygiene (managed block) ---
+*.pem
+scratch/
+debug_*
+# --- end DevBrain repo hygiene ---

@@ -1,0 +1,234 @@
+{
+  "standard": {
+    "id": "devbrain.educational-guide",
+    "version": "2.0.0"
+  },
+  "guide": {
+    "id": "adso-spring-backend-web-2026",
+    "title": "Spring Boot 3.5: de una idea a una API profesional",
+    "format": "html",
+    "language": "es-CO",
+    "version": "2.1.1",
+    "sourceDocument": "Guia_Spring_Fase2.docx",
+    "webEntryPoint": "web/index.html"
+  },
+  "curricularAlignment": {
+    "program": {
+      "name": "Análisis y Desarrollo de Software",
+      "code": "228118",
+      "version": "1"
+    },
+    "competency": {
+      "code": "220501096",
+      "name": "Desarrollar la solución de software de acuerdo con el diseño y metodologías de desarrollo.",
+      "sourceStatus": "Texto tomado de la ficha oficial pública del programa ADSO del SENA."
+    },
+    "learningResults": [
+      "POR_CONFIRMAR_CON_INSTRUCTOR: la fuente pública consultada informa la competencia, pero no el resultado de aprendizaje específico asignado a esta guía."
+    ],
+    "projectPhase": "Ejecución / Construcción",
+    "projectActivity": "Adaptación didáctica: construir, probar y explicar una API REST mantenible a partir de un dominio propio."
+  },
+  "duration": {
+    "status": "adaptacion-didactica-no-oficial",
+    "sourceStatus": "La fuente curricular disponible no asigna horas a esta guía web. La distribución debe validarse con el instructor.",
+    "recommendedTotalHours": 36,
+    "activities": [
+      {"phase": "reflection", "recommendedHours": 2},
+      {"phase": "contextualization", "recommendedHours": 4},
+      {"phase": "appropriation", "recommendedHours": 20},
+      {"phase": "transfer", "recommendedHours": 10}
+    ]
+  },
+  "learnerContract": {
+    "primaryLearner": "Aprendiz ADSO que conoce fundamentos de Java, orientación a objetos, SQL y Git, pero todavía no ha construido una API completa con Spring.",
+    "prerequisites": [
+      "Crear clases, records, métodos y excepciones en Java.",
+      "Leer una consulta SQL básica y reconocer clave primaria y foránea.",
+      "Usar Git para registrar cambios pequeños y explicables.",
+      "Ejecutar comandos en PowerShell y leer un error antes de cambiar código."
+    ],
+    "observableOutcome": "Construye una API REST de un dominio propio con Spring Boot 3.5 y Java 21, persistencia PostgreSQL, migraciones, validación, manejo uniforme de errores, pruebas, seguridad básica y observabilidad; explica sus decisiones y deja un plan de evolución verificable.",
+    "completionRule": "La navegación y el XP no demuestran aprendizaje. Cada módulo se completa cuando el aprendiz registra una evidencia mínima y la contrasta con el criterio visible; el portafolio de evidencias permite llevar esa evidencia a revisión fuera del navegador.",
+    "humanBoundary": "La web ofrece práctica y autoevaluación local; el juicio de competencia corresponde al instructor."
+  },
+  "project": {
+    "challenge": "Una asociación agrícola ficticia necesita una API para administrar fincas y cultivos sin perder trazabilidad de reglas, datos y errores. El aprendiz usa el caso guiado y después replica el patrón en un dominio propio.",
+    "finalProduct": "Repositorio de una API Spring Boot ejecutable y un portafolio de evidencias con contrato HTTP, modelo de datos, slice vertical, pruebas, decisiones de seguridad/operación y plan de evolución.",
+    "deliverablesRegistry": "deliverables.registry.json",
+    "checkpoints": [
+      {
+        "id": "SPRING-C1",
+        "evidence": "Contrato HTTP y mapa Controller-Service-Repository-PostgreSQL.",
+        "criterion": "Cada ruta declara verbo, recurso, entrada, salida, estado de éxito y al menos un error verificable."
+      },
+      {
+        "id": "SPRING-C2",
+        "evidence": "Slice vertical funcional para un recurso propio.",
+        "criterion": "El recurso atraviesa DTO, Controller, Service, Repository, Entity y migración sin mezclar responsabilidades."
+      },
+      {
+        "id": "SPRING-C3",
+        "evidence": "Suite de pruebas y registro de fallos recuperados.",
+        "criterion": "Existe al menos una prueba de regla de negocio, una prueba web y una comprobación de persistencia o migración."
+      },
+      {
+        "id": "SPRING-C4",
+        "evidence": "Paquete de transferencia profesional.",
+        "criterion": "El README permite ejecutar, probar y explicar la API, y separa el siguiente paso realista de los temas todavía no implementados."
+      }
+    ]
+  },
+  "learningSequence": [
+    {
+      "phase": "reflection",
+      "name": "Diagnóstico y reto",
+      "purpose": "Reconocer qué se rompe cuando una API mezcla HTTP, negocio y persistencia.",
+      "output": "Diagnóstico de entrada y primera hipótesis de arquitectura."
+    },
+    {
+      "phase": "contextualization",
+      "name": "Mapa del recorrido",
+      "purpose": "Relacionar HTTP, IoC, capas, datos y herramientas con el producto final.",
+      "output": "Contrato inicial y mapa del slice vertical."
+    },
+    {
+      "phase": "appropriation",
+      "name": "Construcción guiada y calidad",
+      "purpose": "Construir incrementos pequeños, provocar errores y obtener retroalimentación mediante pruebas.",
+      "output": "API guiada funcional con evidencias por módulo."
+    },
+    {
+      "phase": "transfer",
+      "name": "Réplica y evolución",
+      "purpose": "Aplicar el patrón a un dominio propio y decidir qué agregar según necesidad, no por moda.",
+      "output": "Slice propio, portafolio de evidencias y plan profesional de evolución."
+    }
+  ],
+  "route": {
+    "core": {
+      "modules": ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11"],
+      "exit": "Una API monolítica modular, segura y probada."
+    },
+    "extensions": {
+      "modules": ["m12", "m13", "m14", "m15", "m16", "ia-development"],
+      "entryCondition": "Completar el slice propio y justificar qué problema resuelve cada extensión.",
+      "exit": "Frontend consumidor, consultas eficientes, observabilidad y plan de adopción responsable de IA."
+    }
+  },
+  "evidence": {
+    "knowledge": [
+      "Explicación del flujo HTTP-dominio-datos y de las decisiones de versión, arquitectura y seguridad."
+    ],
+    "performance": [
+      "Construcción incremental, depuración, pruebas y revisión de una API ejecutable."
+    ],
+    "product": [
+      "API de dominio propio con portafolio de evidencias y plan de evolución."
+    ]
+  },
+  "assessment": {
+    "instruments": [
+      {"type": "checklist", "name": "Lista de verificación del slice vertical"},
+      {"type": "test-suite", "name": "Pruebas automatizadas y registro de recuperación"},
+      {"type": "portfolio-rubric", "name": "Rúbrica del portafolio de evidencias de API profesional"}
+    ],
+    "decisionAuthority": "El instructor valida el resultado de aprendizaje y la evidencia institucional; la web solo organiza práctica y autoevaluación."
+  },
+  "industryAlignment": {
+    "asOf": "2026-08-15",
+    "scope": "Señales del estudio nacional MinTIC-FEDESOFT y de vacantes públicas en Colombia; no representa un censo completo del mercado.",
+    "foundation": [
+      "Java LTS y Spring Boot",
+      "APIs REST y contratos HTTP",
+      "SQL y PostgreSQL",
+      "Git y Maven",
+      "pruebas unitarias y de integración",
+      "seguridad de aplicaciones",
+      "comunicación técnica y trabajo en equipo"
+    ],
+    "nextHorizon": [
+      "CI/CD y DevOps",
+      "contenedores y Kubernetes",
+      "nube AWS, Azure o GCP",
+      "observabilidad y rendimiento",
+      "arquitecturas dirigidas por eventos cuando el dominio lo justifique",
+      "uso verificable de IA en desarrollo"
+    ],
+    "strategy": "Dominar primero un monolito modular probado. Microservicios, mensajería y Kubernetes aparecen como extensiones con prerrequisitos y una necesidad explícita."
+  },
+  "webQuality": {
+    "mobileFirst": true,
+    "supportedViewportRange": "320-2560",
+    "accessibilityTarget": "WCAG 2.2 AA",
+    "offlineCore": true,
+    "browserSecretsAllowed": false,
+    "officialCertificate": false,
+    "locale": "es-CO"
+  },
+  "assumptions": [
+    "El caso de fincas, nombres y datos son ficticios y se usan solo para aprender.",
+    "El proyecto local usa Windows, PowerShell, PostgreSQL en el puerto registrado y no requiere Docker para aprender.",
+    "Java 21 y Spring Boot 3.5.16 siguen como base didáctica de transición; Java 25 y Spring Boot 4.1 se trabajan después como migración probada.",
+    "Competencia, RAP específico, actividad oficial y horas deben confirmarse en la planeación pedagógica del instructor."
+  ],
+  "sources": [
+    {
+      "title": "SENA - Análisis y Desarrollo de Software",
+      "locator": "https://caplms.sena.edu.co/pdfs/titulada/tecgnologias/analisis_desarrollo_software.pdf",
+      "use": "Programa 228118, competencia 220501096, perfil y estrategia metodológica."
+    },
+    {
+      "title": "Spring Support Policy",
+      "locator": "https://spring.io/support-policy/",
+      "use": "Ciclo de soporte y posición de Spring Boot 3.5 como último minor de la línea 3.x."
+    },
+    {
+      "title": "Spring Boot 3.5.16 available now",
+      "locator": "https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/",
+      "use": "Versión del laboratorio y cierre del soporte comunitario de la línea 3.5."
+    },
+    {
+      "title": "Spring Boot 4.1.0 available now",
+      "locator": "https://spring.io/blog/2026/06/10/spring-boot-4/",
+      "use": "Versión actual de Spring Boot y horizonte de migración posterior al laboratorio 3.5."
+    },
+    {
+      "title": "Oracle Java SE Support Roadmap",
+      "locator": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "use": "Java 21 y Java 25 como versiones LTS y horizonte de soporte."
+    },
+    {
+      "title": "MinTIC y FEDESOFT - Estudio nacional de brecha 2025-2030",
+      "locator": "https://www.mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/425772:El-talento-digital-como-motor-de-crecimiento-Ministerio-TIC-y-FEDESOFT-presentan-estudio-nacional-de-brecha-2025-2030",
+      "use": "Demanda colombiana de nube, ciberseguridad, DevOps, full stack y habilidades híbridas."
+    },
+    {
+      "title": "Inetum - Desarrollador Java Junior remoto desde Colombia",
+      "locator": "https://jobs.smartrecruiters.com/inetum2/744000092757465-desarrollador-java-junior",
+      "use": "Señal de entrada: Java, Spring Boot, Maven, Git, Docker, Kubernetes, Jenkins, comunicación y JUnit deseable."
+    },
+    {
+      "title": "GFT Colombia - Desarrollador Backend",
+      "locator": "https://jobs.gft.com/Colombia/job/Medellin-Desarrollador-Backend-050021/1385089033/",
+      "use": "Señal avanzada: pruebas, seguridad, cloud, CI/CD, PostgreSQL, contenedores, EDA y arquitectura limpia."
+    }
+  ],
+  "changeControl": [
+    {
+      "version": "2.1.1",
+      "date": "2026-08-15",
+      "reason": "Se corrige la compresión extrema de rutas en encabezados de código mediante rejillas por capacidad, consultas de contenedor y verificación explícita con zoom al 200 %."
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-08-15",
+      "reason": "Se cierra el ciclo de transferencia con exportación local del diario, una plantilla de ocho artefactos y estados explícitos de privacidad, avance y validación humana."
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-08-15",
+      "reason": "Se convierte el temario en una ruta base y extensiones, se exige evidencia por módulo y se documenta la alineación curricular e industrial sin inventar RAP u horas oficiales."
+    }
+  ]
+}

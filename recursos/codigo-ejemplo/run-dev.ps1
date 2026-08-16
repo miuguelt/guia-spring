@@ -30,7 +30,21 @@ if (Test-Path $EnvFile) {
         }
     }
 } else {
-    Write-Host "⚠️  Archivo .env no encontrado. Asegúrate de crearlo a partir de .env.example" -ForegroundColor Yellow
+    throw "Falta .env. Copia .env.example, completa los valores y vuelve a ejecutar."
+}
+
+$missingValues = @()
+if ([string]::IsNullOrWhiteSpace($env:DB_PASSWORD) -or $env:DB_PASSWORD -eq "CAMBIA_ESTA_CONTRASENA") {
+    $missingValues += "DB_PASSWORD"
+}
+if ([string]::IsNullOrWhiteSpace($env:JWT_SECRET) -or $env:JWT_SECRET -eq "GENERA_UN_SECRETO_BASE64_DE_32_BYTES") {
+    $missingValues += "JWT_SECRET"
+}
+if ($missingValues.Count -gt 0) {
+    Write-Host "Completa en .env: $($missingValues -join ', ')." -ForegroundColor Yellow
+    Write-Host "Para crear JWT_SECRET sin mostrarlo en la consola:" -ForegroundColor Cyan
+    Write-Host '$jwtBytes = [byte[]]::new(32); [Security.Cryptography.RandomNumberGenerator]::Fill($jwtBytes); [Convert]::ToBase64String($jwtBytes) | Set-Clipboard'
+    throw "Configuración local incompleta."
 }
 
 Set-Item -Path "env:SERVER_PORT" -Value $AppPort

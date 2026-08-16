@@ -52,8 +52,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write(String.format(
-                "{\"timestamp\": \"%s\", \"status\": 401, \"error\": \"Unauthorized\", \"message\": \"Token JWT inválido o expirado: %s\"}",
-                java.time.LocalDateTime.now(), e.getMessage().replace("\"", "\\\"")
+                "{\"timestamp\": \"%s\", \"status\": 401, \"error\": \"Unauthorized\", \"message\": \"Token JWT inválido o expirado\"}",
+                java.time.LocalDateTime.now()
             ));
             return;
         }

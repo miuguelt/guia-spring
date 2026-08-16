@@ -41,14 +41,32 @@ try {
         Start-Sleep -Seconds 2 # Esperar a que Windows libere el puerto
     }
 
-    # 2. Usamos Start-Job para heredar perfectamente el entorno virtual y variables del terminal activo del usuario
-    $server = Start-Job -ScriptBlock {
-        param($scriptRoot)
-        Set-Location -LiteralPath $scriptRoot
-        python -u dev_server.py
-    } -ArgumentList $PSScriptRoot
+    # 2. Lanzamiento desacoplado mediante .bat: Start-Job ataba el servidor a la
+    # sesión de PowerShell que lo creaba, así que al arrancar desde el dashboard
+    # el job moría junto con el script y la guía se caía a los pocos minutos.
+    # El "< NUL" desliga el proceso de la consola y lo deja sobrevivir solo.
+    $logDir = Join-Path $PSScriptRoot 'logs'
+    if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }
+    $batFile = Join-Path $logDir 'run_devserver.bat'
+    $outLog = Join-Path $logDir 'dev_server.log'
+    $errLog = Join-Path $logDir 'dev_server_error.log'
 
-    Start-Sleep -Seconds 2 # Esperar a que el proceso bindeé el puerto
+    $pythonExe = @('venv_win', 'venv', '.venv') |
+        ForEach-Object { Join-Path $PSScriptRoot "$_\Scripts\python.exe" } |
+        Where-Object { Test-Path -LiteralPath $_ } |
+        Select-Object -First 1
+    if (-not $pythonExe) { $pythonExe = 'python' }
+
+    @"
+@echo off
+cd /d "$PSScriptRoot"
+"$pythonExe" -u dev_server.py > "$outLog" 2> "$errLog" < NUL
+"@ | Out-File -FilePath $batFile -Encoding ascii -Force
+
+    Start-Process -FilePath 'cmd.exe' -ArgumentList "/c `"$batFile`"" `
+        -WorkingDirectory $PSScriptRoot -WindowStyle Hidden | Out-Null
+
+    Start-Sleep -Seconds 4 # Esperar a que el proceso bindeé el puerto
     $conn = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
     $procId = if ($conn) { $conn.OwningProcess } else { "Activo" }
 

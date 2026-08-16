@@ -9,7 +9,11 @@ param(
 
 $ProjectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $SourceDir = Join-Path $ProjectRoot "recursos\codigo-ejemplo"
-$TempDir = Join-Path $env:TEMP "fincas-api-export"
+$TempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+$TempDir = [IO.Path]::GetFullPath((Join-Path $TempRoot ("fincas-api-export-" + [guid]::NewGuid().ToString("N"))))
+if (-not $TempDir.StartsWith($TempRoot, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "El directorio de exportación quedó fuera del área temporal permitida."
+}
 
 Write-Host "📦 Exportando proyecto fincas-api..." -ForegroundColor Green
 
@@ -18,9 +22,8 @@ if (-not (Test-Path $SourceDir)) {
     exit 1
 }
 
-# ─── Limpiar directorio temporal ───
-if (Test-Path $TempDir) { Remove-Item -Path $TempDir -Recurse -Force }
-New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
+# ─── Crear staging único ───
+New-Item -ItemType Directory -Path $TempDir | Out-Null
 
 # ─── Copiar SSOT ───
 Write-Host "   Copiando archivos del proyecto..." -ForegroundColor DarkGray
@@ -30,7 +33,7 @@ Copy-Item -Path "$SourceDir\*" -Destination $TempDir -Recurse -Force
 $exclude = @(
     ".env",
     "*.class",
-    "target\*",
+    "target",
     "app",
     "tests",
     "requirements.txt",
@@ -64,7 +67,9 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::CreateFromDirectory($TempDir, $OutputPath)
 
 # ─── Limpiar ───
-Remove-Item -Path $TempDir -Recurse -Force
+if ((Test-Path -LiteralPath $TempDir) -and $TempDir.StartsWith($TempRoot, [StringComparison]::OrdinalIgnoreCase)) {
+    Remove-Item -LiteralPath $TempDir -Recurse -Force
+}
 
 Write-Host "✅ Proyecto exportado: $OutputPath" -ForegroundColor Green
 Write-Host "   Tamaño: $( [math]::Round((Get-Item $OutputPath).Length / 1KB) ) KB" -ForegroundColor DarkGray

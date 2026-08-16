@@ -1,109 +1,147 @@
-const PAGE_ORDER = ['welcome', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'ia-development'];
-let completedModules = JSON.parse(localStorage.getItem('spring_completed') || '[]').filter(id => PAGE_ORDER.includes(id));
+const PAGE_ORDER = ['welcome', ...Object.keys(window.SPRING_LEARNING_PATH.activities)];
+const LEVELS = [
+  { name: 'Explorador', min: 0, icon: '🧭' },
+  { name: 'Constructor', min: 500, icon: '🛠️' },
+  { name: 'Verificador', min: 1500, icon: '🧪' },
+  { name: 'Backend profesional', min: 4000, icon: '🚀' }
+];
+
+const navigationModules = PAGE_ORDER.slice(1).map(id => {
+  const activity = window.SPRING_LEARNING_PATH.activities[id];
+  const title = window.MODULES[id]?.title || id;
+  return { id, title: `${activity.mode === 'core' ? 'Base' : 'Ext.'} · ${title}` };
+});
+
 let currentPage = 'welcome';
+let evidenceWorkbench;
+let portfolioDownload;
+let glossaryView;
 
 function renderModules() {
   const container = document.getElementById('module-pages-container');
-  if (!container || !window.MODULES) return;
   container.replaceChildren();
-  PAGE_ORDER.filter(id => id !== 'welcome').forEach(id => {
-    const module = window.MODULES[id];
-    if (!module) return;
+  navigationModules.forEach(({ id }) => {
     const page = document.createElement('article');
     page.className = 'module-page';
     page.id = `page-${id}`;
-    page.innerHTML = module.html || '';
+    page.innerHTML = window.MODULES[id]?.html || '<p>Contenido en preparación.</p>';
     container.appendChild(page);
   });
 }
 
-function showPage(pageId) {
-  if (!PAGE_ORDER.includes(pageId)) return;
-  document.querySelectorAll('.module-page').forEach(page => page.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-  const page = document.getElementById(`page-${pageId}`);
-  if (page) page.classList.add('active');
-  const navItem = document.getElementById(`nav-${pageId}`);
-  if (navItem) navItem.classList.add('active');
-  const tutorial = document.getElementById('tutorial-pasos');
-  if (tutorial) tutorial.hidden = pageId === 'welcome';
-  currentPage = pageId;
-  const module = window.MODULES?.[pageId];
-  const crumb = document.getElementById('breadcrumb-current');
-  if (crumb) crumb.textContent = pageId === 'welcome' ? 'Mapa de la guía' : (module?.title || pageId);
-  const sidebar = document.getElementById('sidebar');
-  if (sidebar && window.innerWidth < 1024) {
-    sidebar.classList.remove('open');
-    document.getElementById('sidebarToggle')?.setAttribute('aria-expanded', 'false');
-  }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  window.renderAllCodeBlocks?.(document);
-  window.SIMULATORS?.init();
-  updateProgress();
-}
-
-function goNext() {
-  const index = PAGE_ORDER.indexOf(currentPage);
-  if (index >= 0 && index < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[index + 1]);
-}
-
-function markComplete() {
-  if (currentPage === 'welcome' || completedModules.includes(currentPage)) return;
-  completedModules.push(currentPage);
-  localStorage.setItem('spring_completed', JSON.stringify(completedModules));
-  updateProgress();
-  if (currentPage === 'm11' && window.confetti) window.confetti({ particleCount: 160, spread: 110, colors: ['#00d4aa', '#8b5cf6', '#f59e0b'] });
-  window.GAMIFICATION?.addXP(120, `${window.MODULES?.[currentPage]?.title || currentPage} completado`);
-  if (completedModules.length === PAGE_ORDER.length - 1) showVictoryModal();
+function completedIds() {
+  const stored = window.sdkApp.storage.get('completed');
+  return Array.isArray(stored) ? stored : [];
 }
 
 function updateProgress() {
-  const total = PAGE_ORDER.length - 1;
-  const done = completedModules.length;
-  const percentage = total ? Math.round(done / total * 100) : 0;
-  const progress = document.getElementById('progress-bar');
-  const label = document.getElementById('progress-pct');
-  if (progress) progress.style.width = `${percentage}%`;
-  if (label) label.textContent = `${percentage}%`;
+  const progress = window.sdkApp.navigation.getProgress();
+  document.getElementById('progress-bar').style.width = `${progress.percentage}%`;
+  document.getElementById('progress-pct').textContent = `${progress.percentage}%`;
+}
+
+function updateGamification() {
+  const xp = window.sdkApp.gamification.getXP();
+  const level = window.sdkApp.gamification.getLevel();
+  const levelIndex = LEVELS.findIndex(item => item.name === level.name);
+  document.getElementById('user-level').textContent = `Nivel ${Math.max(1, levelIndex + 1)}`;
+  document.getElementById('user-level-name').textContent = `${level.icon || ''} ${level.name}`.trim();
+  document.getElementById('user-xp').textContent = `${xp} XP`;
+  document.getElementById('xp-progress-fill').style.width = `${window.sdkApp.gamification.getLevelProgress()}%`;
+}
+
+function updateCompletionAction() {
+  const button = document.querySelector('[data-action="mark-complete"]');
+  const label = button.querySelector('.btn-label');
+  if (currentPage === 'welcome') {
+    button.disabled = true;
+    label.textContent = 'Completa una práctica';
+    button.setAttribute('aria-label', 'Completa una práctica antes de continuar');
+    return;
+  }
+  if (completedIds().includes(currentPage)) {
+    button.disabled = true;
+    label.textContent = 'Evidencia completada';
+    button.setAttribute('aria-label', 'Evidencia completada');
+    return;
+  }
+  const ready = evidenceWorkbench?.getReadiness(currentPage).ready === true;
+  button.disabled = !ready;
+  label.textContent = ready ? 'Completar evidencia' : 'Completa la práctica';
+  button.setAttribute('aria-label', ready ? 'Completar evidencia' : 'Completa la práctica antes de continuar');
+}
+
+function updateNextAction() {
+  const button = document.getElementById('next-btn');
+  const lastPage = PAGE_ORDER.at(-1);
+  button.disabled = currentPage === lastPage;
+  button.firstChild.textContent = currentPage === lastPage ? 'Fin de la ruta ' : 'Siguiente ';
+}
+
+function handleNavigation(pageId) {
+  if (!PAGE_ORDER.includes(pageId)) return;
+  currentPage = pageId;
+  document.getElementById('tutorial-pasos').hidden = pageId === 'welcome';
+  const activity = window.SPRING_LEARNING_PATH.activities[pageId];
+  document.getElementById('breadcrumb-current').textContent = pageId === 'welcome'
+    ? 'Mapa de la guía'
+    : `${activity.stage} · ${window.MODULES[pageId]?.title || pageId}`;
+  if (window.innerWidth < 1024) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarToggle').setAttribute('aria-expanded', 'false');
+  }
+  window.renderAllCodeBlocks?.(document.getElementById(`page-${pageId}`) || document);
+  window.SIMULATORS?.init();
+  updateProgress();
+  updateCompletionAction();
+  updateNextAction();
+}
+
+function goNext() {
+  if (currentPage === 'welcome') window.sdkApp.navigation.showPage('m1');
+  else window.sdkApp.navigation.goNext();
+}
+
+function markComplete() {
+  if (currentPage === 'welcome' || completedIds().includes(currentPage)) return;
+  if (!evidenceWorkbench.getReadiness(currentPage).ready) {
+    evidenceWorkbench.focus(currentPage);
+    return;
+  }
+  window.sdkApp.navigation.markComplete(currentPage);
+  window.sdkApp.gamification.addXP(120, `Evidencia de ${window.MODULES[currentPage]?.title || currentPage}`);
+  updateProgress();
+  updateGamification();
+  updateCompletionAction();
+  const progress = window.sdkApp.navigation.getProgress();
+  if (progress.completed >= progress.total) showVictoryModal();
 }
 
 function switchTab(button, panelId) {
   const tabs = button.closest('[data-tabs]');
-  if (!tabs) return;
   tabs.querySelectorAll('.tab-btn').forEach(tab => {
     const selected = tab === button;
     tab.classList.toggle('active', selected);
-    tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
   });
   tabs.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === panelId));
 }
 
 function toggleSidebar() {
   const sidebar = document.getElementById('sidebar');
-  const toggle = document.getElementById('sidebarToggle');
-  const open = sidebar?.classList.toggle('open') || false;
-  toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-
-function filterModules(event) {
-  const query = event.target.value.toLowerCase().trim();
-  document.querySelectorAll('.nav-item').forEach(item => {
-    item.hidden = query !== '' && !item.textContent.toLowerCase().includes(query);
-  });
+  const open = sidebar.classList.toggle('open');
+  document.getElementById('sidebarToggle').setAttribute('aria-expanded', String(open));
 }
 
 function showVictoryModal() {
   const modal = document.getElementById('victory-modal');
-  if (!modal) return;
+  const progress = window.sdkApp.navigation.getProgress();
   modal.hidden = false;
   const stats = modal.querySelectorAll('.v-stat strong');
-  if (stats[0]) stats[0].textContent = `${completedModules.length}/${PAGE_ORDER.length - 1}`;
-  if (stats[1]) stats[1].textContent = `${Math.round(completedModules.length / (PAGE_ORDER.length - 1) * 100)}%`;
-}
-
-function closeVictoryModal() {
-  const modal = document.getElementById('victory-modal');
-  if (modal) modal.hidden = true;
+  stats[0].textContent = `${progress.completed}/${progress.total}`;
+  stats[1].textContent = `${progress.percentage}%`;
+  modal.querySelector('.modal-close').focus();
 }
 
 function bindInterface() {
@@ -111,24 +149,35 @@ function bindInterface() {
     const pageTrigger = event.target.closest('[data-page]');
     if (pageTrigger) {
       event.preventDefault();
-      showPage(pageTrigger.dataset.page);
+      window.sdkApp.navigation.showPage(pageTrigger.dataset.page);
+      return;
+    }
+    const scrollTrigger = event.target.closest('[data-scroll-target]');
+    if (scrollTrigger) {
+      event.preventDefault();
+      window.sdkApp.navigation.showPage('welcome');
+      requestAnimationFrame(() => document.querySelector(scrollTrigger.dataset.scrollTarget)?.scrollIntoView());
       return;
     }
     const action = event.target.closest('[data-action]')?.dataset.action;
     if (action === 'toggle-sidebar') toggleSidebar();
     if (action === 'mark-complete') markComplete();
     if (action === 'next') goNext();
-    if (action === 'close-victory') closeVictoryModal();
+    if (action === 'export-portfolio') portfolioDownload?.download();
+    if (action === 'close-victory') document.getElementById('victory-modal').hidden = true;
     const tab = event.target.closest('[data-tab]');
     if (tab) switchTab(tab, tab.dataset.tab);
   });
-  document.getElementById('moduleSearch')?.addEventListener('input', filterModules);
+  document.querySelector('.skip-link').addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('main-content').focus();
+  });
 }
 
 function createParticles() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const container = document.getElementById('particles');
-  if (!container) return;
-  for (let index = 0; index < 18; index += 1) {
+  for (let index = 0; index < 12; index += 1) {
     const particle = document.createElement('span');
     particle.className = 'particle';
     particle.style.left = `${Math.random() * 100}%`;
@@ -139,21 +188,48 @@ function createParticles() {
 }
 
 function initApp() {
+  const requestedPage = PAGE_ORDER.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'welcome';
   renderModules();
-  const anti = document.getElementById('ide-antigravity-inject');
-  const vscode = document.getElementById('ide-vscode-inject');
-  if (anti && window.MODULES['m-ide-antigravity']) anti.innerHTML = window.MODULES['m-ide-antigravity'].html;
-  if (vscode && window.MODULES['m-ide-vscode']) vscode.innerHTML = window.MODULES['m-ide-vscode'].html;
+  window.sdkApp = window.DevBrainSDK.createApp({
+    storagePrefix: 'spring',
+    guideId: 'guia-spring',
+    routerContainer: document.getElementById('main-content'),
+    sidebarContainer: document.getElementById('sdk-module-nav'),
+    modules: navigationModules,
+    levels: LEVELS
+  });
+  evidenceWorkbench = window.EvidenceWorkbench.create({
+    activities: window.SPRING_LEARNING_PATH.activities,
+    storage: window.sdkApp.storage,
+    onStateChange: updateCompletionAction
+  });
+  evidenceWorkbench.mountAll();
+  glossaryView = window.GlossaryView.create({ glossary: window.GUIDE_GLOSSARY });
+  glossaryView.mountCatalog();
+  glossaryView.mountModuleHints();
+  portfolioDownload = window.PortfolioDownload.create({
+    exporter: window.PortfolioExporter,
+    workbench: evidenceWorkbench,
+    storage: window.sdkApp.storage,
+    activities: window.SPRING_LEARNING_PATH.activities,
+    modules: window.MODULES,
+    getCompletedIds: completedIds
+  });
+  portfolioDownload.mount();
+  window.sdkApp.navigation.onNavigate(({ pageId }) => handleNavigation(pageId));
+  window.sdkApp.navigation.onModuleComplete(updateProgress);
+  window.sdkApp.gamification.onXPAdded(updateGamification);
+  window.sdkApp.gamification.onLevelUp(updateGamification);
+
+  document.getElementById('ide-antigravity-inject').innerHTML = window.MODULES['m-ide-antigravity']?.html || '';
+  document.getElementById('ide-vscode-inject').innerHTML = window.MODULES['m-ide-vscode']?.html || '';
   bindInterface();
+  createParticles();
   window.renderAllCodeBlocks?.(document);
   window.SIMULATORS?.init();
-  window.GAMIFICATION?.init();
-  createParticles();
-  showPage(currentPage);
+  updateGamification();
+  window.sdkApp.navigation.showPage(requestedPage);
+  handleNavigation(requestedPage);
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
-window.showPage = showPage;
-window.goNext = goNext;
-window.markComplete = markComplete;
-window.toggleSidebar = toggleSidebar;

@@ -26,10 +26,12 @@ MODULES_CONTENT['m-setup-run'] = {
 DB_PORT=5434
 DB_NAME=adso_fincas
 DB_USER=postgres
-DB_PASSWORD=tu_contrasena_aquí
-JWT_SECRET=dGhpcyBpcyBhIHZlcnkgbG9uZyBzZWNyZXQga2V5IGZvciBKV1QgMjU2IGJpdHMgbWluaW11bQ==
+DB_PASSWORD=CAMBIA_ESTA_CONTRASENA
+JWT_SECRET=GENERA_UN_SECRETO_BASE64_DE_32_BYTES
 JWT_EXPIRATION=86400000`),
-    codeBlock('recursos/codigo-ejemplo/run-dev.ps1', 'powershell', 'Ejecutar en la carpeta del proyecto (o mediante .\\run-dev.ps1)', `.\\mvnw.cmd spring-boot:run`),
+    codeBlock('recursos/codigo-ejemplo/run-dev.ps1', 'powershell', 'Ejecutar en la carpeta del proyecto', `Copy-Item .env.example .env
+# Completa DB_PASSWORD y genera JWT_SECRET como explica el README.
+.\\run-dev.ps1`),
     codeBlock('recursos/codigo-ejemplo/pom.xml', 'xml', 'Dependencias mínimas para comenzar', `<dependency>
   <groupId>org.springframework.boot</groupId>
   <artifactId>spring-boot-starter-web</artifactId>
@@ -117,7 +119,8 @@ public class FincasApiApplication {
     }
 }`),
     codeBlock('recursos/codigo-ejemplo/src/main/resources/application-dev.properties', 'properties', 'Perfil de desarrollo y hot-reload', `spring.datasource.url=jdbc:postgresql://\${DB_HOST:localhost}:\${DB_PORT:5434}/\${DB_NAME:adso_fincas}
-spring.jpa.hibernate.ddl-auto=update
+spring.jpa.hibernate.ddl-auto=validate
+spring.flyway.enabled=true
 spring.devtools.restart.enabled=true
 spring.devtools.restart.poll-interval=2s
 spring.devtools.restart.quiet-period=1s
